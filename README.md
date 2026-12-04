@@ -54,3 +54,7 @@ Windows SmartScreen può avvisare perché l'eseguibile non è firmato: *Ulterior
 | `LiveTools/diagnostica-live.ps1` | diagnostica in sola lettura |
 | `LiveTools/*.bat` | alternative alla GUI |
 | `build/crea-exe.ps1` | rigenera icona ed eseguibile con il compilatore C# di Windows |
+
+## Licenza
+
+[MIT](LICENSE)
