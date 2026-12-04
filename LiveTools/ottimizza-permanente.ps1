@@ -431,6 +431,43 @@ if (AskG 8) {
     }
 }
 
+# ---------------------------------------------------------------- 9. Manutenzione automatica e OneDrive all'avvio
+Title "9. Manutenzione automatica e OneDrive all'avvio"
+Write-Host "Windows avvia la manutenzione (Defender, .NET NGEN...) quando crede il PC inattivo:"
+Write-Host "le note MIDI non contano come uso del PC, quindi puo' partire durante il live."
+Write-Host "Toglie anche OneDriveSetup dai programmi all'avvio."
+if (AskG 9) {
+    Set-Reg 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\Maintenance' MaintenanceDisabled 1
+    $wd = '\Microsoft\Windows\Windows Defender\'
+    Disable-Task $wd 'Windows Defender Cache Maintenance'
+    Disable-Task $wd 'Windows Defender Cleanup'
+    Disable-Task $wd 'Windows Defender Verification'
+    $nf = '\Microsoft\Windows\.NET Framework\'
+    Disable-Task $nf '.NET Framework NGEN v4.0.30319'
+    Disable-Task $nf '.NET Framework NGEN v4.0.30319 64'
+    $runKeys = @('HKCU:\Software\Microsoft\Windows\CurrentVersion\Run',
+                 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run',
+                 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Run')
+    foreach ($sid in '.DEFAULT', 'S-1-5-19', 'S-1-5-20') { $runKeys += "Registry::HKEY_USERS\$sid\Software\Microsoft\Windows\CurrentVersion\Run" }
+    $found = $false
+    foreach ($rk in $runKeys) {
+        $k = Get-Item $rk -ErrorAction SilentlyContinue
+        if (-not $k) { continue }
+        foreach ($vn in $k.GetValueNames()) {
+            if ($vn -like 'OneDriveSetup*' -or [string]$k.GetValue($vn) -match 'OneDriveSetup\.exe') {
+                $found = $true
+                if (-not ($B.Registry | Where-Object { $_.Path -eq $rk -and $_.Name -eq $vn })) {
+                    $B.Registry += [pscustomobject]@{ Path = $rk; Name = $vn; Existed = $true; Value = [string]$k.GetValue($vn, $null, 'DoNotExpandEnvironmentNames'); Type = [string]$k.GetValueKind($vn) }
+                }
+                try { Remove-ItemProperty -Path $rk -Name $vn -ErrorAction Stop; Ok "avvio rimosso: $vn ($rk)" }
+                catch { Warn "avvio ${vn}: $($_.Exception.Message)" }
+            }
+        }
+    }
+    if (-not $found) { Ok "OneDriveSetup non presente all'avvio" }
+    Save-Backup
+}
+
 Write-Host ""
 Write-Host "FATTO. Riavvia il computer per rendere effettive tutte le modifiche." -ForegroundColor Cyan
 Write-Host "Backup salvato in: $backupFile"

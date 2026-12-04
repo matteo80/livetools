@@ -16,6 +16,7 @@ Toolkit per preparare un **laptop Windows 10 all'uso dal vivo con VST** (Cantabi
 6. File di paging fisso da 6 GB sull'SSD
 7. **Blocco totale di Windows Update**: un'attività all'avvio, eseguita come SYSTEM, disattiva servizi e attività di aggiornamento anche quando Windows li riattiva
 8. **Scelta LIVE / INTERNET a ogni accesso**: senza scelta, dopo 60 secondi parte la modalità LIVE
+9. Manutenzione automatica disattivata (Windows la avvia quando crede il PC inattivo, e le note MIDI non contano come uso) e OneDriveSetup tolto dall'avvio
 
 **Modalità LIVE / INTERNET**: in LIVE spegne Wi-Fi, webcam, GPU dedicata, audio integrato e batteria ACPI (solo con alimentatore collegato), mette offline l'HDD secondario e ferma i servizi di aggiornamento. INTERNET riattiva esattamente ciò che era stato spento.
 
@@ -47,7 +48,7 @@ Windows SmartScreen può avvisare perché l'eseguibile non è firmato: *Ulterior
 |---|---|
 | `LiveTools/LiveTools.exe` | avvio della GUI senza console (`/scelta` apre la finestra di scelta all'accesso) |
 | `LiveTools/LiveTools.ps1` | interfaccia grafica (WinForms) |
-| `LiveTools/ottimizza-permanente.ps1` | sezioni 1-8 (`-Gruppi 1,3 -PuntoRipristino`, `-Ripristina`) |
+| `LiveTools/ottimizza-permanente.ps1` | sezioni 1-9 (`-Gruppi 1,3 -PuntoRipristino`, `-Ripristina`) |
 | `LiveTools/blocca-update.ps1` | blocco di Windows Update, eseguito come SYSTEM |
 | `LiveTools/modalita-live.ps1` | `-Modo Live` / `-Modo Internet` |
 | `LiveTools/scelta-avvio.ps1` | finestra LIVE / INTERNET all'accesso |

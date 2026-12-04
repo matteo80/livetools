@@ -216,7 +216,8 @@ $optItems = @(
     @(5, 'Game DVR e app in background',      'Disattiva la registrazione di gioco Xbox e le app che girano in background.'),
     @(6, 'File di paging da 6 GB sull''SSD',  'Evita che Ravenscroft si chiuda di colpo se la RAM finisce. Non fa nulla se un file di paging esiste già.'),
     @(7, 'Blocco totale di Windows Update',   'Windows Update spento per sempre: un''attività all''avvio (come SYSTEM) rimette a posto servizi e attività se Windows li riattiva.'),
-    @(8, 'Scelta LIVE / INTERNET all''accesso', 'A ogni accesso a Windows compare una finestra per scegliere la modalità. Senza scelta, dopo 60 secondi parte LIVE.')
+    @(8, 'Scelta LIVE / INTERNET all''accesso', 'A ogni accesso a Windows compare una finestra per scegliere la modalità. Senza scelta, dopo 60 secondi parte LIVE.'),
+    @(9, 'Manutenzione automatica e OneDrive', 'Windows non avvia più la manutenzione (Defender, .NET) quando crede il PC inattivo: le note MIDI non contano. Toglie OneDriveSetup dall''avvio.')
 )
 $optChecks = @()
 $y = 38
