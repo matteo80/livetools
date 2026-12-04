@@ -1,0 +1,4 @@
+# report e log generati sui PC (contengono dati della macchina)
+report-live-*.txt
+log-*.txt
+*.zip
